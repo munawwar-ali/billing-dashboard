@@ -1,75 +1,156 @@
-/* ---------------------------------------------------------
-   BillFlow Landing Page — fonts + custom keyframes
-   Import this once in src/app/landing/page.jsx or globals.css
---------------------------------------------------------- */
+/* Hallmark · theme: custom · idea: "Calls walk down a real server aisle and get tallied" · vibe: "industrial signage, loud, exact" · accent: cable-tray yellow from the photo */
+/* critique: P5 H4 E4 S4 R4 V5 */
+@import url("https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap");
 
-@import url("https://fonts.googleapis.com/css2?family=Eb+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
-
-.landing {
-  --lp-bg: #f7f7fc;
-  --lp-bg-alt: #f4f3fc;
-  --lp-ink: #0f1222;
-  --lp-body: #5b5f73;
-  --lp-border: #e7e6f5;
-  --lp-accent: #7c3aed;
-  --lp-accent-dark: #5b21b6;
-  --lp-navy: #12162a;
-
-  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
-  background-color: var(--lp-bg);
-  color: var(--lp-ink);
+:root {
+  --sun: oklch(0.85 0.172 90); --ink: oklch(0.18 0.004 100); --rack: oklch(0.945 0.004 100); --white: oklch(1 0 0);
+  --grey: oklch(0.45 0.008 100); --rule: oklch(0.82 0.006 100); --red: oklch(0.55 0.2 28); --mesh: oklch(0.6 0.005 100);
+  --display: "Antonio", "Arial Narrow", sans-serif; --body: "Atkinson Hyperlegible Next", system-ui, sans-serif; --mono: ui-monospace, "Cascadia Code", monospace;
 }
+html:has(.landing), body:has(.landing) { overflow-x: clip; }
+html:has(.landing) { position: relative; scroll-behavior: smooth; }
+html:has(.landing) body { background: var(--rack); }
 
-.landing .font-display {
-  font-family: "Eb Garamond", Georgia, serif;
+.landing { color-scheme: light; --color-accent: var(--ink); background: var(--rack); color: var(--ink); font: 400 1.0625rem/1.55 var(--body); font-variant-numeric: tabular-nums; overflow-x: clip; }
+.landing :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 6px var(--sun); }
+.landing ::selection { background: var(--ink); color: var(--sun); }
+.landing .wrap { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+.landing h1, .landing h2, .landing h3 { font-family: var(--display); font-weight: 700; line-height: 1.02; text-transform: none; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+.landing h1 { font-size: clamp(3.75rem, 9vw, 8.5rem); line-height: 0.94; }
+.landing h2 { font-size: clamp(2.75rem, 6vw, 5.5rem); margin-bottom: 1.5rem; }
+.landing h3 { font-size: 1.75rem; }
+.landing section { scroll-margin-top: 1rem; }
+.landing .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem; align-items: start; }
+.landing .lede { max-width: 34rem; font-size: 1.25rem; }
+.landing .note { margin-block: 1.25rem; max-width: 38rem; }
+.landing .note a, .landing .foot a { text-decoration: underline; text-underline-offset: 0.25em; }
+
+.landing .btn { display: inline-block; padding: 0.8rem 1.3rem; border: 3px solid currentColor; font-weight: 700; white-space: nowrap; cursor: pointer; transition: transform 0.12s, background-color 0.2s, color 0.2s; }
+.landing .btn:hover { transform: translate(-3px, -3px); }
+.landing .btn:active { transform: none; }
+.landing .btn.dark { background: var(--ink); border-color: var(--ink); color: var(--sun); }
+.landing .btn.sun { background: var(--sun); border-color: var(--sun); color: var(--ink); }
+.landing .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+
+.landing .bar { position: fixed; left: 50%; bottom: 1rem; z-index: 20; transform: translateX(-50%); display: flex; align-items: center; gap: 1.5rem; width: max-content; max-width: calc(100% - 1.5rem); padding: 0.5rem 0.5rem 0.5rem 1rem; background: var(--ink); color: var(--white); font-weight: 600; font-size: 0.9375rem; }
+.landing .brand { display: flex; align-items: center; gap: 0.4rem; color: var(--sun); font: 700 1.5rem var(--display); }
+.landing .bar-links { display: flex; gap: 1.25rem; }
+.landing .bar a:not(.btn):hover { color: var(--sun); }
+.landing .bar .btn { padding: 0.45rem 0.8rem; }
+.landing .bar :focus-visible { outline-color: var(--sun); box-shadow: none; }
+
+.landing .aisle { position: relative; height: 100svh; min-height: 40rem; overflow: hidden; }
+.landing .aisle-view { position: absolute; inset: 0; transform-origin: 50% 51%; }
+.landing .aisle-view img { width: 100%; height: 100%; object-fit: cover; }
+.landing .walk { position: absolute; left: 50%; top: 56%; }
+.landing .walk i { position: absolute; width: 4rem; height: 1.5rem; margin-left: -2rem; background: var(--sun); border: 3px solid var(--ink); opacity: 0; animation: walk 3.6s cubic-bezier(0.55, 0, 1, 0.75) infinite; }
+@keyframes walk { 0% { transform: translateY(0) scale(0.08); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(38svh) scale(1.8); opacity: 1; } }
+.landing .aisle-copy { position: absolute; inset: auto 0 6rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; padding-inline: clamp(0.75rem, 3vw, 2.5rem); }
+.landing .slab { background: var(--sun); padding: 1.5rem 2rem 1.75rem; max-width: 38rem; }
+.landing .slab p { max-width: 26rem; margin-top: 0.75rem; font-size: 1.1875rem; }
+.landing .meter { background: var(--white); border: 3px solid var(--ink); padding: 1rem 1.25rem; width: 17rem; }
+.landing .meter dt { font-weight: 600; }
+.landing .meter dd { font: 700 3rem/1.1 var(--display); }
+.landing .meter p { font-size: 0.8125rem; color: var(--grey); margin-top: 0.5rem; }
+
+.landing .strokes { background: var(--sun); padding-block: 5rem; }
+.landing .pinned { position: sticky; top: 3rem; }
+.landing .strokes li { min-height: 60vh; display: flex; flex-direction: column; justify-content: center; border-bottom: 3px solid var(--ink); opacity: 0.6; transition: opacity 0.3s; }
+.landing .strokes li.on { opacity: 1; }
+.landing .strokes li h3 { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+.landing .strokes li p { max-width: 26rem; font-size: 1.25rem; margin-top: 0.75rem; }
+.landing .fig figcaption { font-weight: 700; text-align: center; min-height: 1.6em; }
+.landing .fig [data-hairline] { aspect-ratio: 5 / 4; --hl-plate: var(--sun); --hl-hi: var(--ink); --hl-edge: var(--ink); --hl-mid: var(--ink); --hl-lo: var(--grey); --hl-sw: 1.3; }
+.landing .strokes .fig [data-hairline] .hi { stroke-width: 4; }
+.landing .routes .fig [data-hairline] { --hl-plate: var(--white); }
+.landing .routes .fig [data-hairline] .hi { stroke: var(--ink); stroke-width: 3.5; fill: var(--sun); }
+
+.landing .features { padding-block: 7rem; }
+.landing .features li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: baseline; padding: 1.25rem 0.75rem; border-top: 3px solid var(--ink); transition: background-color 0.2s; }
+.landing .features li:hover { background: var(--sun); }
+.landing .features li h3 { font-size: clamp(2.5rem, 6vw, 5rem); }
+.landing .features li p { font-size: 1.25rem; }
+
+.landing .ports { background: var(--ink); color: var(--white); padding-block: 7rem; }
+.landing .ports :focus-visible { outline-color: var(--sun); box-shadow: none; }
+.landing .switch { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(0.35rem, 1.5vw, 1.25rem); margin-top: 2.5rem; }
+.landing .switch li { aspect-ratio: 1; border: 3px solid var(--mesh); position: relative; }
+.landing .switch li::after { content: ""; position: absolute; inset: 22%; background: var(--sun); transform: scale(0); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+.landing .switch li.live::after { transform: scale(1); }
+.landing .switch.blocked li::after { background: var(--red); }
+.landing .wire { margin-top: 2rem; min-height: 11rem; padding: 1.25rem 1.5rem; border: 3px solid var(--mesh); font: 0.9375rem/1.8 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.landing .wire.blocked { background: var(--red); border-color: var(--red); }
+
+.landing .price { background: var(--white); padding-block: 7rem; }
+.landing .total { font-size: 1.25rem; margin-bottom: 1rem; }
+.landing .total output { display: block; font: 700 clamp(5rem, 16vw, 13rem)/1 var(--display); }
+.landing .price table { margin-top: 2rem; }
+.landing .compare { padding-block: 7rem; }
+.landing .compare h3 { margin-bottom: 1rem; }
+
+.landing .routes { background: var(--white); padding-block: 7rem; border-top: 3px solid var(--ink); }
+.landing .routes li { padding: 0.8rem 0.5rem; border-bottom: 1px solid var(--rule); transition: background-color 0.15s; }
+.landing .routes li:hover, .landing .routes li:focus-visible { background: var(--sun); }
+.landing .routes code { display: block; font: 600 1rem var(--mono); overflow-wrap: anywhere; }
+.landing .routes b { display: inline-block; width: 3.5rem; }
+
+.landing .dash { padding-block: 7rem; }
+.landing .dash .lede { margin-bottom: 1.5rem; }
+.landing .chart ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.75rem; border-bottom: 3px solid var(--ink); }
+.landing .chart li { display: grid; grid-template-rows: 16rem auto; text-align: center; font-weight: 600; }
+.landing .chart li b { background: var(--ink); transform-origin: bottom; }
+.landing .chart li:last-child b { background: var(--sun); border: 3px solid var(--ink); }
+.landing .chart figcaption { margin-top: 0.75rem; color: var(--grey); font-size: 0.875rem; }
+
+.landing .faq { padding-block: 2rem 7rem; }
+.landing .faq .wrap { max-width: 52rem; }
+.landing .faq .wrap > div { border-top: 3px solid var(--ink); padding-block: 1rem; font-size: 1.1875rem; }
+.landing .faq p { padding-top: 0.75rem; }
+
+.landing .foot { background: var(--sun); padding-block: 7rem 7rem; }
+.landing .foot h2 { max-width: 16ch; }
+.landing .foot .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin-top: 5rem; padding-top: 1.5rem; border-top: 3px solid var(--ink); }
+.landing .foot nav { display: grid; align-content: start; justify-items: start; gap: 0.35rem; }
+.landing .wordmark { display: flex; align-items: center; justify-content: center; margin-top: 3rem; font: 700 clamp(4rem, 19vw, 17rem)/1 var(--display); }
+
+.landing .doors { position: fixed; inset: 0; z-index: 100; cursor: pointer; }
+.landing .door { position: absolute; top: 0; bottom: 0; width: 50.2%; background: radial-gradient(circle, var(--mesh) 4px, transparent 4.5px) 0 0 / 14px 14px, var(--rack); border: 1.25rem solid var(--rack); }
+.landing .door.left { left: 0; }
+.landing .door.right { right: 0; }
+.landing .doors-mark { position: absolute; inset: 50% auto auto 50%; margin: -5.5rem 0 0 -5.5rem; width: 11rem; height: 11rem; display: grid; place-items: center; background: var(--sun); border: 3px solid var(--ink); }
+.landing .doors-mark path { fill: none; stroke: var(--ink); stroke-width: 4.5; }
+
+@media (max-width: 60rem) {
+  .landing .bar-links { display: none; }
+  .landing .two { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .landing .pinned { top: 0; z-index: 1; background: var(--sun); }
+  .landing .pinned h2 { font-size: 2.25rem; margin: 0; padding-top: 0.75rem; }
+  .landing .pinned .fig [data-hairline] { max-width: 18rem; margin-inline: auto; }
+  .landing .foot .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-.landing .font-mono {
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+@media (max-width: 40rem) {
+  .landing .aisle-copy { flex-direction: column; align-items: stretch; bottom: 5rem; }
+  .landing .meter { order: -1; width: auto; display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
+  .landing .meter dd { font-size: 1.75rem; text-align: right; }
+  .landing .meter p { display: none; }
+  .landing .slab { padding: 1rem 1.25rem; }
+  .landing .features li { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+  .landing .bar { gap: 0.75rem; font-size: 0.875rem; padding-left: 0.6rem; }
 }
-
-/* Infinite marquee for trust logos */
-@keyframes lp-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.lp-marquee-track {
-  animation: lp-marquee 28s linear infinite;
-}
-
-.lp-marquee-track:hover {
-  animation-play-state: paused;
-}
-
-/* Shimmer for the "live pipeline" progress bar */
-@keyframes lp-shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-.lp-shimmer {
-  background-image: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.05) 0%,
-    rgba(255, 255, 255, 0.35) 50%,
-    rgba(255, 255, 255, 0.05) 100%
-  );
-  background-size: 200% 100%;
-  animation: lp-shimmer 2.2s linear infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .lp-marquee-track,
-  .lp-shimmer {
-    animation: none !important;
-  }
+  html:has(.landing) { scroll-behavior: auto; }
+  .landing *, .landing *::before, .landing *::after { transition-duration: 0.01ms !important; animation: none !important; }
 }
+.landing .doors.open { pointer-events: none; }
+.landing .doors-mark { transition: opacity 0.25s; }
+.landing .doors.open .doors-mark { opacity: 0; }
+.landing .total output { line-height: 1.2; }
+.landing table td, .landing table th, .landing table td *, .landing table th * { overflow-wrap: normal; word-break: keep-all; }
+@media (max-width: 40rem) { .landing .price table, .landing .compare table { font-size: 0.8125rem; } }
+.landing .doors { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; }
+/* keep the aisle floor clear so the walking calls are visible */
+.landing .slab { max-width: min(32rem, calc(50% + 4rem)); }
+.landing .slab p { margin-top: 1.5rem; }
+@media (min-width: 60.01rem) { .landing .slab { max-width: min(32rem, calc(50vw - 6rem)); } .landing h1 { font-size: clamp(3.75rem, 8vw, 7.5rem); } }
+@media (max-width: 40rem) { .landing .slab { max-width: none; } .landing .walk { top: 24%; } .landing .walk i { animation-name: walk-short; } }
+@keyframes walk-short { 0% { transform: translateY(0) scale(0.08); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(14svh) scale(1.2); opacity: 0; } }

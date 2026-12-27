@@ -1,29 +1,12 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion, useAnimationControls } from "framer-motion";
-import {
-  Building2,
-  Mail,
-  Lock,
-  KeyRound,
-  Eye,
-  EyeOff,
-  ArrowRight,
-  Loader2,
-  CheckCircle2,
-  AlertCircle,
-} from "lucide-react";
 import { register } from "../../utils/api"; // adjust path if your utils/api.js lives elsewhere
-import BillFlowIcon from "../icons/BillFlowIcon";
+import { Field } from "./AuthShell";
 
-const STRENGTH_LABELS = ["Too Short", "Weak", "Fair", "Good", "Strong"];
-const STRENGTH_COLORS = [
-  "var(--lp-border)",
-  "var(--auth-error)",
-  "var(--auth-warn)",
-  "var(--auth-cyan)",
-  "var(--lp-accent)",
-];
+const STRENGTH_LABELS = ["too short", "weak", "fair", "good", "strong"];
+// the fourth point also strikes the tally through
+const STROKES = ["M12 9v30", "M20 9v30", "M28 9v30", "M36 9v30"];
 
 function calcStrength(value) {
   let strength = 0;
@@ -117,258 +100,38 @@ export default function RegisterForm() {
     }
   };
 
+  const label = { idle: "Create account", loading: "Creating your account…", success: "Created. Opening your dashboard…", error: "Try again" }[status];
   return (
-    <section className="flex flex-1 items-center justify-center bg-white p-6 md:p-12 lg:p-24">
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className="w-full max-w-md"
-      >
-        <div className="mb-10 text-center md:text-left">
-          <div className="mb-4 flex items-center justify-center gap-2 md:justify-start">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--lp-accent)]">
-              <BillFlowIcon size={22} className="text-white" />
-            </div>
-            <span className="font-display text-xl font-semibold text-[var(--lp-accent-dark)]">
-              BillFlow
-            </span>
-          </div>
-          <h2 className="font-display text-3xl font-semibold text-[var(--lp-ink)]">
-            Create your account
-          </h2>
-          <p className="mt-2 text-[var(--lp-body)]">
-            Step into the future of automated billing.
-          </p>
+    <>
+      <h2>Create account</h2>
+      {status === "error" && <p className="alert" role="alert">{errorMsg}</p>}
+      <form onSubmit={handleSubmit}>
+        <div className="pair">
+          <Field id="firstName" label="First name" autoComplete="given-name" required value={form.firstName} onChange={update("firstName")} />
+          <Field id="lastName" label="Last name" autoComplete="family-name" required value={form.lastName} onChange={update("lastName")} />
         </div>
-
-        {status === "error" && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-5 flex items-start gap-2 rounded-lg border border-[var(--auth-error)]/30 bg-[var(--auth-error)]/5 p-3 text-sm text-[var(--auth-error)]"
-          >
-            <AlertCircle size={16} className="mt-0.5 shrink-0" />
-            <span>{errorMsg}</span>
-          </motion.div>
-        )}
-
-        <form className="space-y-5" onSubmit={handleSubmit}>
-          <div className="grid grid-cols-2 gap-4">
-            <Field label="First Name">
-              <input
-                className="auth-input w-full rounded-lg border border-[var(--lp-border)] px-4 py-3 focus:border-[var(--lp-accent)] focus:outline-none"
-                placeholder="Jane"
-                required
-                value={form.firstName}
-                onChange={update("firstName")}
-              />
-            </Field>
-            <Field label="Last Name">
-              <input
-                className="auth-input w-full rounded-lg border border-[var(--lp-border)] px-4 py-3 focus:border-[var(--lp-accent)] focus:outline-none"
-                placeholder="Doe"
-                required
-                value={form.lastName}
-                onChange={update("lastName")}
-              />
-            </Field>
-          </div>
-
-          <Field label="Organization Name">
-            <IconInput
-              icon={Building2}
-              placeholder="Acme Corp"
-              required
-              value={form.orgName}
-              onChange={update("orgName")}
-            />
-          </Field>
-
-          <Field label="Work Email">
-            <motion.div animate={emailControls}>
-              <IconInput
-                icon={Mail}
-                type="email"
-                placeholder="jane@company.com"
-                required
-                value={form.email}
-                onChange={update("email")}
-                onBlur={() => setEmailTouched(true)}
-                error={emailError}
-              />
-            </motion.div>
-            {emailError && (
-              <p className="mt-1 text-xs font-medium text-[var(--auth-error)]">
-                Please enter a valid work email.
-              </p>
-            )}
-          </Field>
-
-          <Field label="Password">
-            <div className="relative">
-              <IconInput
-                icon={Lock}
-                type={showPassword ? "text" : "password"}
-                placeholder="••••••••"
-                required
-                value={form.password}
-                onChange={update("password")}
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((v) => !v)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--lp-body)] transition-colors hover:text-[var(--lp-accent)]"
-              >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
-            </div>
-
-            <div className="mt-2 space-y-2">
-              <div className="flex h-1 w-full gap-1 overflow-hidden rounded-full bg-[var(--lp-bg-alt)]">
-                {[0, 1, 2, 3].map((i) => (
-                  <motion.div
-                    key={i}
-                    className="h-full flex-1 rounded-full"
-                    initial={false}
-                    animate={{
-                      backgroundColor:
-                        i < strength ? STRENGTH_COLORS[strength] : "var(--lp-border)",
-                    }}
-                    transition={{ duration: 0.3 }}
-                  />
-                ))}
-              </div>
-              <div
-                className="font-mono text-[11px] font-semibold uppercase tracking-wider"
-                style={{
-                  color: strength < 3 ? "var(--auth-error)" : "var(--lp-accent)",
-                }}
-              >
-                {form.password.length > 0
-                  ? `Security Strength: ${STRENGTH_LABELS[strength]}`
-                  : "Security Strength: None"}
-              </div>
-            </div>
-          </Field>
-
-          <Field label="Confirm Password">
-            <motion.div animate={confirmControls}>
-              <IconInput
-                icon={KeyRound}
-                type="password"
-                placeholder="••••••••"
-                required
-                value={form.confirmPassword}
-                onChange={update("confirmPassword")}
-                error={matchError}
-              />
-            </motion.div>
-            {matchError && (
-              <p className="mt-1 text-xs font-medium text-[var(--auth-error)]">
-                Passwords do not match.
-              </p>
-            )}
-          </Field>
-
-          <div className="flex items-start gap-3 py-2">
-            <input
-              type="checkbox"
-              required
-              checked={form.tos}
-              onChange={update("tos")}
-              className="mt-1 h-4 w-4 rounded border-[var(--lp-border)] text-[var(--lp-accent)] focus:ring-[var(--lp-accent)]/20"
-            />
-            <label className="text-[13px] leading-tight text-[var(--lp-body)]">
-              By creating an account, you agree to our{" "}
-              <a href="#" className="font-medium text-[var(--lp-accent)] hover:underline">
-                Terms of Service
-              </a>{" "}
-              and{" "}
-              <a href="#" className="font-medium text-[var(--lp-accent)] hover:underline">
-                Privacy Policy
-              </a>
-              .
-            </label>
-          </div>
-
-          <motion.button
-            type="submit"
-            disabled={status === "loading"}
-            whileHover={status === "idle" ? { scale: 1.02 } : {}}
-            whileTap={status === "idle" ? { scale: 0.98 } : {}}
-            animate={{
-              backgroundColor:
-                status === "success" ? "var(--auth-cyan)" : "var(--lp-accent)",
-            }}
-            className="flex w-full items-center justify-center gap-2 rounded-xl py-4 font-semibold text-white shadow-lg shadow-[var(--lp-accent)]/20 disabled:cursor-not-allowed"
-          >
-            {status === "idle" && (
-              <>
-                <span>Start My Free Trial</span>
-                <ArrowRight size={18} />
-              </>
-            )}
-            {status === "loading" && (
-              <>
-                <Loader2 size={18} className="animate-spin" />
-                <span>Validating...</span>
-              </>
-            )}
-            {status === "success" && (
-              <>
-                <CheckCircle2 size={18} />
-                <span>Success! Redirecting...</span>
-              </>
-            )}
-            {status === "error" && (
-              <>
-                <span>Try Again</span>
-                <ArrowRight size={18} />
-              </>
-            )}
-          </motion.button>
-        </form>
-
-        <div className="mt-8 border-t border-[var(--lp-border)] pt-8 text-center">
-          <p className="text-sm text-[var(--lp-body)]">
-            Already have an account?{" "}
-            <a href="/login" className="font-bold text-[var(--lp-accent)] hover:underline">
-              Log In
-            </a>
-          </p>
-        </div>
-      </motion.div>
-    </section>
-  );
-}
-
-function Field({ label, children }) {
-  return (
-    <div className="space-y-1.5">
-      <label className="font-mono text-[11px] uppercase tracking-wide text-[var(--lp-body)]">
-        {label}
-      </label>
-      {children}
-    </div>
-  );
-}
-
-function IconInput({ icon: Icon, error, ...props }) {
-  return (
-    <div className="relative">
-      <Icon
-        size={18}
-        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--lp-body)]"
-      />
-      <input
-        {...props}
-        className={`auth-input w-full rounded-lg border py-3 pl-10 pr-4 focus:outline-none ${
-          error
-            ? "border-[var(--auth-error)]"
-            : "border-[var(--lp-border)] focus:border-[var(--lp-accent)]"
-        }`}
-      />
-    </div>
+        <Field id="orgName" label="Organization name" autoComplete="organization" required value={form.orgName} onChange={update("orgName")} />
+        <motion.div animate={emailControls}>
+          <Field id="email" label="Work email" type="email" autoComplete="email" required value={form.email} onChange={update("email")} onBlur={() => setEmailTouched(true)} error={emailError && "Enter a valid work email."} />
+        </motion.div>
+        <Field id="password" label="Password" type="password" autoComplete="new-password" required value={form.password} onChange={update("password")} />
+        <p className="strength" aria-live="polite">
+          <svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true">
+            {STROKES.map((d, i) => <path key={d} d={d} className={i < strength ? "on" : ""} />)}
+            <path d="M5 33 43 15" className={strength === 4 ? "on" : ""} />
+          </svg>
+          Password strength: {form.password ? STRENGTH_LABELS[strength] : "none yet"}
+        </p>
+        <motion.div animate={confirmControls}>
+          <Field id="confirmPassword" label="Confirm password" type="password" autoComplete="new-password" required value={form.confirmPassword} onChange={update("confirmPassword")} error={matchError && "Passwords do not match."} />
+        </motion.div>
+        <label className="check">
+          <input type="checkbox" required checked={form.tos} onChange={update("tos")} />
+          <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</span>
+        </label>
+        <button type="submit" className="btn dark submit" disabled={status === "loading"}>{label}</button>
+      </form>
+      <p className="swap">Already have an account? <Link to="/login">Sign in</Link></p>
+    </>
   );
 }

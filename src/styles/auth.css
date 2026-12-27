@@ -1,43 +1,46 @@
-/* ---------------------------------------------------------
-   Auth pages (Login / Register) — reuses the landing page's
-   light-violet token system for brand consistency.
---------------------------------------------------------- */
+/* Sign-in and register: same tokens and type as the landing page. */
+.landing.auth { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100svh; }
+.auth aside { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.auth aside > img { width: 100%; height: 100%; object-fit: cover; }
+.landing.auth .slab { position: absolute; top: 2rem; left: 2rem; max-width: calc(100% - 4rem); }
+.landing.auth h1 { font-size: clamp(2.75rem, 5vw, 5rem); }
+.auth section { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2rem; padding: 3rem 1.25rem; }
+.auth .sheet { width: min(100%, 28rem); }
+.auth .home { display: inline-flex; align-items: center; gap: 0.4rem; margin-bottom: 2.5rem; font: 700 1.75rem var(--display); }
+.landing.auth h2 { font-size: 3.5rem; margin-bottom: 1.25rem; }
+.auth form { display: grid; gap: 1.1rem; }
+.auth .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.auth .field-head { display: flex; justify-content: space-between; margin-bottom: 0.3rem; font-weight: 700; font-size: 0.9375rem; }
+.auth .field-head a { font-weight: 400; }
+.auth .field-box { display: flex; border: 3px solid var(--ink); background: var(--white); }
+.auth .field-box:focus-within { box-shadow: 0 0 0 5px var(--sun); }
+.auth .field-box input { flex: 1; min-width: 0; padding: 0.65rem 0.8rem; background: transparent; outline: none; }
+.auth .field-box button { padding-inline: 0.8rem; font-weight: 700; font-size: 0.875rem; cursor: pointer; }
+.auth .field-box:has([aria-invalid]) { border-color: var(--red); }
+.auth .field-error { margin-top: 0.3rem; color: var(--red); font-size: 0.875rem; font-weight: 600; }
+.auth .alert { margin-bottom: 1.25rem; padding: 0.8rem 1rem; background: var(--red); color: var(--white); font-weight: 600; }
+.auth .check { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.9375rem; }
+.auth .check input { width: 1.15rem; height: 1.15rem; margin-top: 0.15rem; accent-color: var(--ink); }
+.auth .sheet a { text-decoration: underline; text-underline-offset: 0.25em; }
+.auth .sheet a.home { text-decoration: none; }
+.landing.auth .btn.submit { width: 100%; }
+.landing.auth .btn:disabled { cursor: not-allowed; transform: none; }
+.auth .providers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.auth .providers .btn { opacity: 0.45; }
+.auth .small, .auth .credit { font-size: 0.8125rem; color: var(--grey); }
+.auth .small { margin-top: 0.5rem; }
+.auth .swap { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 3px solid var(--ink); }
+.auth .legal { display: flex; gap: 1.25rem; margin-top: 0.75rem; font-size: 0.875rem; }
+.auth .strength { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9375rem; }
+.auth .strength path { fill: none; stroke: var(--rule); stroke-width: 4.5; transition: stroke 0.2s; }
+.auth .strength path.on { stroke: var(--ink); }
+.auth .credit a { text-decoration: underline; }
 
-@import url("https://fonts.googleapis.com/css2?family=Eb+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
-
-.auth {
-  --lp-bg: #f7f7fc;
-  --lp-bg-alt: #f4f3fc;
-  --lp-ink: #0f1222;
-  --lp-body: #5b5f73;
-  --lp-border: #e7e6f5;
-  --lp-accent: #7c3aed;
-  --lp-accent-dark: #5b21b6;
-  --lp-navy: #12162a;
-  --auth-error: #ef4444;
-  --auth-warn: #f97316;
-  --auth-cyan: #14c9e1;
-
-  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
-  background-color: var(--lp-bg);
-  color: var(--lp-ink);
-}
-
-.auth .font-display {
-  font-family: "Eb Garamond", Georgia, serif;
-}
-
-.auth .font-mono {
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-}
-
-.auth-input:focus {
-  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .auth * {
-    animation: none !important;
-    transition: none !important;
-  }
+@media (max-width: 52rem) {
+  .landing.auth { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .auth aside { position: relative; height: 15rem; }
+  .landing.auth .slab { top: auto; bottom: 0; left: 0; max-width: 85%; padding: 0.75rem 1.25rem; }
+  .landing.auth .slab p, .auth aside .walk { display: none; }
+  .landing.auth h1 { font-size: 2.25rem; }
+  .auth .pair { grid-template-columns: minmax(0, 1fr); }
 }

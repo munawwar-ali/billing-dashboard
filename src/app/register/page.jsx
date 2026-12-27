@@ -1,13 +1,10 @@
-import "../../styles/auth.css";
-
-import BrandPanel from "../../components/auth/BrandPanel";
+import AuthShell from "../../components/auth/AuthShell";
 import RegisterForm from "../../components/auth/RegisterForm";
 
 export default function Register() {
   return (
-    <main className="auth flex min-h-screen flex-col md:flex-row">
-      <BrandPanel />
+    <AuthShell headline="Open a tenant." text="You become its admin. The first 10,000 calls each month are free.">
       <RegisterForm />
-    </main>
+    </AuthShell>
   );
 }
