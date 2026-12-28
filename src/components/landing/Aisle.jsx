@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { Scribble } from "./Effects";
 import { priceCalls } from "../../utils/pricing.mjs";
 
 const usd = (v) => v.toLocaleString("en-US", { style: "currency", currency: "USD" });
@@ -13,6 +14,9 @@ export default function Aisle() {
   const [calls, setCalls] = useState(calm ? 48_000 : 0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const scale = useTransform(scrollYProgress, [0, 1], [1, calm ? 1 : 1.5]);
+  // parallax: the sign and the meter leave at different speeds
+  const near = useTransform(scrollYProgress, [0, 1], [0, calm ? 0 : -90]);
+  const nearer = useTransform(scrollYProgress, [0, 1], [0, calm ? 0 : -200]);
 
   useEffect(() => {
     if (calm) return;
@@ -35,19 +39,19 @@ export default function Aisle() {
         )}
       </motion.div>
       <div className="aisle-copy">
-        <div className="slab">
-          <h1>Count every call.</h1>
+        <motion.div className="slab" style={{ y: near }}>
+          <h1>Count <span className="mark">every call.<Scribble delay={2.5} /></span></h1>
           <p>BillFlow meters each tenant’s API traffic and writes the invoice.</p>
           <div className="actions">
             <Link to="/register" className="btn dark">Create an account</Link>
             <a href="#pricing" className="btn">Price your traffic</a>
           </div>
-        </div>
-        <dl className="meter">
-          <dt>Calls counted</dt><dd>{calls.toLocaleString("en-US")}</dd>
+        </motion.div>
+        <motion.dl className="meter" style={{ y: nearer }}>
+          <dt>Calls counted</dt><dd key={calls}>{calls.toLocaleString("en-US")}</dd>
           <dt>Invoice so far</dt><dd>{usd(priceCalls(calls).total)}</dd>
           <p>Simulation: each square on the floor is 1,000 calls.</p>
-        </dl>
+        </motion.dl>
       </div>
     </section>
   );

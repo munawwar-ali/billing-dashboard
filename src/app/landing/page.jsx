@@ -6,6 +6,7 @@ import "../../styles/landing.css";
 import BillFlowIcon from "../../components/icons/BillFlowIcon";
 import Doors from "../../components/landing/Doors";
 import Aisle from "../../components/landing/Aisle";
+import { Cursor, Progress, Scribble, Showcase, useReveal } from "../../components/landing/Effects";
 import { Compare, Ports, Price, Routes, Strokes } from "../../components/landing/Sections";
 
 const API_REPO = "https://github.com/munawwar-ali/billing-api";
@@ -29,9 +30,12 @@ const FAQ = [
 ];
 
 export default function LandingPage() {
+  const fx = useReveal();
   return (
     <MotionConfig reducedMotion="user">
-      <div className="landing" id="top">
+      <div className="landing" id="top" ref={fx}>
+        <Progress />
+        <Cursor />
         <Doors />
         <nav className="bar" aria-label="Main">
           <Link to="/" className="brand"><BillFlowIcon size={30} aria-hidden="true" />BillFlow</Link>
@@ -46,11 +50,12 @@ export default function LandingPage() {
 
           <section id="features" className="features">
             <div className="wrap">
-              <h2>What’s behind the doors</h2>
-              <ul>{FEATURES.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ul>
+              <h2 data-fx="sweep">What’s behind the doors</h2>
+              <ul>{FEATURES.map(([t, d], i) => <li key={t} data-fx="sweep" style={{ "--i": i }}><h3>{t}</h3><p>{d}</p></li>)}</ul>
             </div>
           </section>
 
+          <Showcase />
           <Ports />
           <Price />
           <Compare />
@@ -59,12 +64,12 @@ export default function LandingPage() {
           <section className="dash">
             <div className="wrap two">
               <div>
-                <h2>Your side of the aisle</h2>
+                <h2 data-fx="sweep">Your side of the aisle</h2>
                 <p className="lede">A dashboard for this month, a usage page that looks six months back, and a billing page with every invoice.</p>
                 <Link className="btn dark" to="/login">Sign in</Link>
               </div>
-              <figure className="chart">
-                <ul>{MONTHS.map(([m, v]) => <li key={m}><b style={{ transform: `scaleY(${v / 48})` }} /><span>{m}</span></li>)}</ul>
+              <figure className="chart" data-fx="bars">
+                <ul>{MONTHS.map(([m, v], i) => <li key={m} style={{ "--i": i }}><b style={{ transform: `scaleY(${v / 48})` }} /><span>{m}</span></li>)}</ul>
                 <figcaption>Example data: thousands of calls a month, 12 to 48.</figcaption>
               </figure>
             </div>
@@ -72,15 +77,15 @@ export default function LandingPage() {
 
           <section id="faq" className="faq">
             <div className="wrap">
-              <h2>Questions</h2>
+              <h2 data-fx="sweep">Questions</h2>
               {FAQ.map(([q, a]) => <Collapsible key={q} trigger={q} defaultIsOpen={false}><p>{a}</p></Collapsible>)}
             </div>
           </section>
         </main>
 
-        <footer className="foot">
+        <footer className="foot" data-fx="diagonal">
           <div className="wrap">
-            <h2>Open a tenant. Make a call. Read the bill.</h2>
+            <h2>Open a tenant. Make a call. <span className="mark">Read the bill.<Scribble /></span></h2>
             <Link to="/register" className="btn dark">Create an account</Link>
             <div className="cols">
               <p>Built by Munawwar Ali. Payments are mocked: no card is charged.</p>

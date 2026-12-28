@@ -1,6 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Route } from 'react-router-dom';
+import VeiledRoutes from '../components/PageVeil';
 import { Toaster } from 'react-hot-toast';
 import './globals.css';
 
@@ -34,7 +35,7 @@ function App() {
           },
         }}
       />
-      <Routes>
+      <VeiledRoutes>
         {/* Public marketing landing page */}
         <Route path="/" element={<LandingPage />} />
         <Route path="/tenants" element={<TenantManagement />} />
@@ -54,7 +55,7 @@ function App() {
             </a>
           </div>
         } />
-      </Routes>
+      </VeiledRoutes>
     </BrowserRouter>
   );
 }

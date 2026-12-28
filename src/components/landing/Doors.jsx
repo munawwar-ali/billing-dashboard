@@ -3,13 +3,14 @@ import { motion, useReducedMotion } from "framer-motion";
 
 const STROKES = ["M12 9v30", "M20 9v30", "M28 9v30", "M36 9v30", "M5 33 43 15"];
 const OPEN_AT = 2100, SLIDE = 900;
+let seen = false;
 
 // Loading screen: the tally is struck on two perforated rack doors, then they open. Click to skip.
 export default function Doors() {
   const calm = useReducedMotion();
-  const [phase, setPhase] = useState("shut");
+  const [phase, setPhase] = useState(seen ? "gone" : "shut");
   useEffect(() => {
-    if (calm) return;
+    if (calm || seen) return;
     const skip = () => setPhase("open");
     const open = setTimeout(skip, OPEN_AT);
     window.addEventListener("keydown", skip);
@@ -18,7 +19,7 @@ export default function Doors() {
   // unmount on a timer, not on an animation callback, so the page can never stay covered
   useEffect(() => {
     if (phase !== "open") return;
-    const gone = setTimeout(() => setPhase("gone"), SLIDE);
+    const gone = setTimeout(() => { seen = true; setPhase("gone"); }, SLIDE);
     return () => clearTimeout(gone);
   }, [phase]);
   if (calm || phase === "gone") return null;

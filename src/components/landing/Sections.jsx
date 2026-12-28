@@ -4,6 +4,7 @@ import { Slider } from "@astryxdesign/core/Slider";
 import { Table } from "@astryxdesign/core/Table";
 import { priceCalls } from "../../utils/pricing.mjs";
 import Figure from "./Figure";
+import { Scribble } from "./Effects";
 import tally from "./figures/tally";
 import rack from "./figures/rack";
 
@@ -51,7 +52,7 @@ export function Ports() {
   return (
     <section id="limits" className="ports">
       <div className="wrap">
-        <h2>Eight ports. Try for a ninth.</h2>
+        <h2 data-fx="sweep">Eight ports. Try for a ninth.</h2>
         <p className="lede">The quota is checked before a call is counted, so a rejected request never reaches the invoice. Here the quota is set to {LIMIT}, and nothing leaves your browser.</p>
         <ol className={blocked ? "switch blocked" : "switch"} aria-label={`${Math.min(used, LIMIT)} of ${LIMIT} calls used`}>
           {Array.from({ length: LIMIT }, (_, i) => <li key={i} className={i < used ? "live" : ""} />)}
@@ -79,7 +80,7 @@ export function Price() {
   return (
     <section id="pricing" className="price">
       <div className="wrap">
-        <h2>10,000 calls free. Then per call.</h2>
+        <h2>10,000 calls free. <span className="mark">Then per call.<Scribble /></span></h2>
         <p className="total"><output aria-live="polite">{usd(total)}</output> for {n(calls)} calls in a month</p>
         <Slider label="Calls in a month" isLabelHidden min={0} max={250_000} step={100} value={calls} onChange={setCalls} valueDisplay="none" formatValue={(v) => `${n(v)} calls`} width="100%" />
         <Table data={rows} idKey="band" density="spacious" textOverflow="wrap" columns={[text("band", "Band"), text("rate", "Rate", "end"), text("calls", "Calls", "end"), text("amount", "Amount", "end")]} />
@@ -95,7 +96,7 @@ const bands = (list) => list.map(([band, rate]) => ({ band, rate }));
 
 export function Compare() {
   return (
-    <section className="compare">
+    <section className="compare" data-fx="diagonal">
       <div className="wrap">
         <h2>Banded, the way Google prices its gateway</h2>
         <div className="two">
@@ -117,7 +118,7 @@ export function Routes({ repo }) {
     <section id="api" className="routes">
       <div className="wrap two">
         <div>
-          <h2>Six routes in the rack</h2>
+          <h2 data-fx="sweep">Six routes in the rack</h2>
           <Figure figure={rack} pick={tray} label="A rack of six trays, one for each route" />
         </div>
         <div>
